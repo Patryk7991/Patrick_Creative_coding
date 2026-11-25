@@ -34,10 +34,6 @@
    "Week 15: Attempted my personal best again and failed again"
  };
 
- // ==========================================
- // PREACHER CURL DATA
- // ==========================================
-
  float[] preacherWeights = {
    20.0, 22.5, 25.0, 25.0, 26.0,
    27.5, 27.5, 27.5, 28.0, 28.5,
@@ -52,9 +48,25 @@
    "Week 13", "Week 14", "Week 15"
  };
 
- // Comments will be added later
- String[] preacherComments = new String[15];
-
+ //preacher curl comments
+ String[] preacherComments = {
+   "Week 1: Knew I could do more however I wanted to perfecft the form as I just started the gym",
+   "Week 2: Form is good, now its about slowly increasing the weight",
+   "Week 3: good form with the weight still being comfortable",
+   "Week 4: Stayed at 25kg preachers as I wasn't ready to move up 2.5kg to 27.5kg",
+   "Week 5: went up 1kg just to test it and ended up preacher curling 26kg",
+   "Week 6: I was absolutely ready with the form being good",
+   "Week 7: stayed with 27.5kg and didn't move up as after the second set my arms were burning",
+   "Week 8: same as week 7 it is slow progress as by the end of set 2 it was still burning but trying to work past it",
+   "Week 9: finally moved up by 1kg with good form from observation",
+   "Week 10: used two 0.25kg's to add 0.5kg as I didn't want to go up by 1kg as I knew I couldnt handle that",
+   "Week 11: kept up with the weights at 28.5kg but it got progressively harder on my biceps",
+   "Week 12: felt more comfortable last week than it did this week",
+   "Week 13: thought after trying for weeks I could move up to 30kg It was an absolute struggle",
+   "Week 14: 30.5kg why did I genuienly even bother it finished me",
+   "Week 15: went back down to 30kg to focus on that and it ended up better which is what I shouldve done"
+ };
+   
  void setup() {
    size(1200, 900);
  }
@@ -63,9 +75,7 @@
    background(230, 240, 230);
 
    // Main trunk
-   stroke(120, 75, 40);
-   strokeWeight(60);
-   line(600, 820, 600, 450);
+  drawTrunk();  
 
    // Left main branches
    drawBranch(600, 620, 540, 540, 470, 500, 400, 450, 28);
@@ -101,6 +111,35 @@
    drawLeaf(830, 300);
    drawLeaf(800, 420);
  }
+ 
+ void drawTrunk() {
+    noStroke();
+  fill(120, 75, 40);
+
+  beginShape();
+
+  // Left root and wider base
+  vertex(525, 850);
+  bezierVertex(550, 845, 565, 820, 570, 780);
+
+  // Left side narrows upwards
+  bezierVertex(580, 670, 585, 530, 585, 450);
+
+  // Top of trunk
+  vertex(615, 450);
+
+  // Right side widens downwards
+  bezierVertex(615, 530, 620, 670, 630, 780);
+
+  // Right root
+  bezierVertex(635, 820, 650, 845, 675, 850);
+
+  // Bottom edge
+  bezierVertex(640, 840, 620, 840, 600, 845);
+  bezierVertex(580, 840, 560, 840, 525, 850);
+
+  endShape(CLOSE);
+}
 
  void drawBranch(float x1, float y1,
                  float cx1, float cy1,
