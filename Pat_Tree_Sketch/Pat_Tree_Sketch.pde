@@ -2,7 +2,8 @@
  float[] benchWeights = {
    50.0, 50.0, 55.0, 60.0, 65.0,
    70.0, 75.0, 75.0, 77.5, 80.0,
-   85.0, 81.5, 82.0, 83.5, 85.0
+   85.0, 81.5, 82.0, 83.5, 85.0,
+   85.5, 86.0, 87.0, 87.5, 88, 
  };
 
  int[] benchSets = {3, 3, 3};
@@ -13,7 +14,9 @@
    "Week 4", "Week 5", "Week 6",
    "Week 7", "Week 8", "Week 9",
    "Week 10", "Week 11", "Week 12",
-   "Week 13", "Week 14", "Week 15"
+   "Week 13", "Week 14", "Week 15",
+   "Week 16", "Week 17", "Week 18",
+   "Week 19", "Week 20",
  };
 
  String[] benchComments = {
@@ -32,12 +35,18 @@
    "Week 13: same as 81.5kg was good but did need a bit of help",
    "Week 14: 83.5kg felt as if I was fighting for dear life",
    "Week 15: Attempted my personal best again and failed again"
+   "Week 16: I worked hard throughout the week even getting tips to help improve form even better and ended up hitting my goal :)",
+   "Week 17: that form carried on and I ended up pushing through and succeeded on 86kg",
+   "Week 18: no comment its just what I do",
+   "Week 19: somehow! someway! I managed it but am i finished",
+   "Week 20: MIRACLE"
  };
 
  float[] preacherWeights = {
    20.0, 22.5, 25.0, 25.0, 26.0,
    27.5, 27.5, 27.5, 28.0, 28.5,
-   28.5, 28.5, 30.0, 30.5, 30.0
+   28.5, 28.5, 30.0, 30.5, 30.0, 
+   31.0, 31.5, 31.5, 32.0, 33.0,
  };
 
  String[] preacherDates = {
@@ -45,7 +54,9 @@
    "Week 4", "Week 5", "Week 6",
    "Week 7", "Week 8", "Week 9",
    "Week 10", "Week 11", "Week 12",
-   "Week 13", "Week 14", "Week 15"
+   "Week 13", "Week 14", "Week 15", 
+   "Week 16", "Week 17", "Week 18",
+   "Week 19", "Week 20",
  };
 
  //preacher curl comments
@@ -64,7 +75,12 @@
    "Week 12: felt more comfortable last week than it did this week",
    "Week 13: thought after trying for weeks I could move up to 30kg It was an absolute struggle",
    "Week 14: 30.5kg why did I genuienly even bother it finished me",
-   "Week 15: went back down to 30kg to focus on that and it ended up better which is what I shouldve done"
+   "Week 15: went back down to 30kg to focus on that and it ended up better which is what I shouldve done",
+   "Week 16: went up to 31kg felt pretty comfortable with the weight and form was good",
+  "Week 17: tried 31.5kg last few reps were a bit of a struggle but still managed",
+  "Week 18: stayed at 31.5kg as i wanted to get more comfortable with the weight",
+  "Week 19: moved up to 32kg felt alright at first but arms were burning by the second set",
+  "Week 20: tried 33kg definitely struggled towards the end but overall getting stronger"
  };
    
  void setup() {
