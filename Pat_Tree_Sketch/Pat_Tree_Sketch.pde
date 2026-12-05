@@ -3,7 +3,7 @@ float[] benchWeights = {
   50.0, 50.0, 55.0, 60.0, 65.0,
   70.0, 75.0, 75.0, 77.5, 80.0,
   85.0, 81.5, 82.0, 83.5, 85.0,
-  85.5, 86.0, 87.0, 87.5, 88.0, 
+  85.5, 86.0, 87.0, 87.5, 88.0,
   87.5, 0.0, 0.0
 };
 
@@ -44,8 +44,12 @@ String[] benchComments = {
   "Week 20: MIRACLE",
   "Week 21: went down by 0.5kg as I just simply couldn't handle it despite trying to have a go at it",
   "Week 22: Had the flu so couldn't go to the gym, NOT A FAILURE ATTEMPT",
-  "Week 23: Had the flu so couldn't go to the gym, NOT A FAILURE ATTEMPT",
+  "Week 23: Had the flu so couldn't go to the gym, NOT A FAILURE ATTEMPT"
 };
+
+// =======================================
+// PREACHER CURL DATA
+// =======================================
 
 float[] preacherWeights = {
   20.0, 22.5, 25.0, 25.0, 26.0,
@@ -63,7 +67,7 @@ String[] preacherDates = {
   "Week 13", "Week 14", "Week 15",
   "Week 16", "Week 17", "Week 18",
   "Week 19", "Week 20", "Week 21",
-   "Week 22", "Week 23"
+  "Week 22", "Week 23"
 };
 
 String[] preacherComments = {
@@ -89,11 +93,35 @@ String[] preacherComments = {
   "Week 20: tried 33kg definitely struggled towards the end but overall getting stronger",
   "Week 21: went down as fatigue overall I would say was starting to affect me the most but we come back stronger hopefully",
   "Week 22: Had the flu so couldn't go to the gym, NOT A FAILURE ATTEMPT",
-  "Week 23: Had the flu so couldn't go to the gym, NOT A FAILURE ATTEMPT",
+  "Week 23: Had the flu so couldn't go to the gym, NOT A FAILURE ATTEMPT"
 };
+
+// =======================================
+// LEAF OBJECT ARRAY
+// =======================================
+
+Leaf[] leaves = new Leaf[10];
+
+// =======================================
+// SETUP
+// =======================================
 
 void setup() {
   size(1200, 900);
+
+  // Bench press leaves - left side
+  leaves[0] = new Leaf(250, 350);
+  leaves[1] = new Leaf(210, 210);
+  leaves[2] = new Leaf(260, 130);
+  leaves[3] = new Leaf(340, 300);
+  leaves[4] = new Leaf(370, 420);
+
+  // Preacher curl leaves - right side
+  leaves[5] = new Leaf(900, 350);
+  leaves[6] = new Leaf(970, 210);
+  leaves[7] = new Leaf(920, 130);
+  leaves[8] = new Leaf(830, 300);
+  leaves[9] = new Leaf(800, 420);
 }
 
 // =======================================
@@ -103,7 +131,7 @@ void setup() {
 void draw() {
   background(230, 240, 230);
 
-  // New green canopy - drawn first
+  // Green canopy - drawn first
   drawCanopy();
 
   // Main tree trunk
@@ -129,23 +157,14 @@ void draw() {
   drawBranch(870, 320, 900, 290, 940, 250, 980, 220, 8);
   drawBranch(810, 220, 850, 200, 890, 170, 930, 140, 8);
 
-  // Test leaves - bench press
-  drawLeaf(250, 350);
-  drawLeaf(210, 210);
-  drawLeaf(260, 130);
-  drawLeaf(340, 300);
-  drawLeaf(370, 420);
-
-  // Test leaves - preacher curls
-  drawLeaf(900, 350);
-  drawLeaf(970, 210);
-  drawLeaf(920, 130);
-  drawLeaf(830, 300);
-  drawLeaf(800, 420);
+  // Draw all leaf objects
+  for (int i = 0; i < leaves.length; i++) {
+    leaves[i].display();
+  }
 }
 
 // =======================================
-// NEW GREEN CANOPY
+// GREEN CANOPY
 // =======================================
 
 void drawCanopy() {
@@ -223,7 +242,7 @@ void drawBranch(float x1, float y1,
 }
 
 // =======================================
-// LEAF METHOD
+// LEAF DRAWING METHOD
 // =======================================
 
 void drawLeaf(float x, float y) {
@@ -250,4 +269,25 @@ void drawLeaf(float x, float y) {
   endShape(CLOSE);
 
   line(x, y, x + 25, y);
+}
+
+// =======================================
+// LEAF CLASS
+// =======================================
+
+class Leaf {
+
+  float x;
+  float y;
+
+  // Constructor
+  Leaf(float x, float y) {
+    this.x = x;
+    this.y = y;
+  }
+
+  // Draw the leaf
+  void display() {
+    drawLeaf(x, y);
+  }
 }
