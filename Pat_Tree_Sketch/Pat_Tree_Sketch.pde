@@ -100,7 +100,7 @@ String[] preacherComments = {
 // LEAF OBJECT ARRAY
 // =======================================
 
-Leaf[] leaves = new Leaf[10];
+Leaf[] leaves = new Leaf[100];
 
 // =======================================
 // SETUP
@@ -122,6 +122,16 @@ void setup() {
   leaves[7] = new Leaf(920, 130);
   leaves[8] = new Leaf(830, 300);
   leaves[9] = new Leaf(800, 420);
+  for (int i = 10; i < 100; i++) {
+
+    float angle = random(TWO_PI);
+    float distance = sqrt(random(1));
+
+    float x = 600 + cos(angle) * 300 * distance;
+    float y = 300 + sin(angle) * 185 * distance;
+
+    leaves[i] = new Leaf(x, y);
+  } //this simply generates the additional 90 leaves so we can have 100 in total
 }
 
 // =======================================
