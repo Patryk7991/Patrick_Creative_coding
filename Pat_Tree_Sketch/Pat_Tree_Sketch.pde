@@ -255,8 +255,15 @@ void drawBranch(float x1, float y1,
 // LEAF DRAWING METHOD
 // =======================================
 
-void drawLeaf(float x, float y) {
-  fill(80, 180, 70);
+void drawLeaf(float x, float y, boolean hovered) {
+
+  // Change colour when mouse is hovering
+  if (hovered) {
+    fill(255, 220, 80);
+  } else {
+    fill(80, 180, 70);
+  }
+
   stroke(30, 100, 40);
   strokeWeight(1);
 
@@ -280,10 +287,10 @@ void drawLeaf(float x, float y) {
 
   line(x, y, x + 25, y);
 }
-
 // =======================================
 // LEAF CLASS
 // =======================================
+
 
 class Leaf {
 
@@ -296,8 +303,15 @@ class Leaf {
     this.y = y;
   }
 
-  // Draw the leaf
+  // Check if mouse is over the leaf
+  boolean isMouseOver() {
+    return mouseX >= x && mouseX <= x + 25 &&
+           mouseY >= y - 12 && mouseY <= y + 12;
+  }
+
+  // Display the leaf
   void display() {
-    drawLeaf(x, y);
+    boolean hovered = isMouseOver();
+    drawLeaf(x, y, hovered);
   }
 }
