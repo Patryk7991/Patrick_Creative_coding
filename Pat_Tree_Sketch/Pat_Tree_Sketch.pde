@@ -3,6 +3,10 @@ Table gymData;
 
 Leaf[] leaves = new Leaf[100];
 
+// =======================================
+// SETUP
+// =======================================
+
 void setup() {
   size(1200, 900);
 
@@ -251,14 +255,28 @@ void drawBranch(float x1, float y1,
 // LEAF DRAWING METHOD
 // =======================================
 
-void drawLeaf(float x, float y, boolean hovered) {
+void drawLeaf(float x, float y, boolean hovered,
+              boolean missed, boolean highWeight,
+              boolean decorative) {
 
-  // Change colour when hovered
-  if (hovered) {
-    fill(255, 220, 80);
-  } else {
+ 
+  // All leaves start green
+  if (!hovered) {
     fill(80, 180, 70);
+
+  } else if (missed) {
+    fill(220, 70, 70);      // Red when hovering over missed workouts
+
+  } else if (highWeight) {
+    fill(20, 115, 45);      // Dark green when hovering over high weights
+
+  } else if (decorative) {
+    fill(255, 220, 80);     // Yellow for decorative leaves
+
+  } else {
+    fill(230, 172, 81);     // Orange when hovering over lower weights
   }
+
 
   stroke(30, 100, 40);
   strokeWeight(1);
@@ -315,15 +333,61 @@ class Leaf {
            mouseY >= y - 12 && mouseY <= y + 12;
   }
 
-  // Draw the leaf and hover colour
-  void display() {
+  // =======================================
+  // DRAW LEAF AND CHECK COLOUR
+  // =======================================
 
-    boolean hovered = isMouseOver();
+  
+void display() {
 
-    drawLeaf(x, y, hovered);
+  boolean hovered = isMouseOver();
+  boolean missed = false;
+  boolean highWeight = false;
+  boolean decorative = rowIndex == -1;
+
+  // Check the workout linked to this leaf
+  if (!decorative && gymData != null) {
+
+    TableRow workout = gymData.getRow(rowIndex);
+
+    String weightText = workout.getString("WeightKg");
+    String status = workout.getString("Status");
+    String exercise = workout.getString("Exercise");
+
+    if (weightText == null) weightText = "";
+    if (status == null) status = "";
+    if (exercise == null) exercise = "";
+
+    float weight = parseFloat(trim(weightText));
+
+    // Check for missed workouts or zero weight
+    missed = status.trim().equalsIgnoreCase("Missed") ||
+             Float.isNaN(weight) || weight <= 0;
+
+    // Check for higher lifting weights
+    if (!missed) {
+
+      if (exercise.toLowerCase().startsWith("bench")
+          && weight >= 90) {
+        highWeight = true;
+      }
+
+      if (exercise.toLowerCase().startsWith("preacher")
+          && weight >= 33) {
+        highWeight = true;
+      }
+    }
   }
 
-  // Display information from the CSV
+  // Draw the leaf with its correct colour
+  drawLeaf(x, y, hovered, missed, highWeight, decorative);
+}
+
+
+  // =======================================
+  // DISPLAY INFORMATION FROM CSV
+  // =======================================
+
   void showInfo() {
 
     if (rowIndex == -1 || gymData == null) {
@@ -373,7 +437,8 @@ class Leaf {
     if (status.equalsIgnoreCase("Missed") ||
         weight.equals("") ||
         weight.equals("0") ||
-        weight.equals("0.0")) {
+        weight.equals("0.0") ||
+        weight.equals("0.00")) {
 
       text("No workout recorded", 45, 740);
 
@@ -382,7 +447,7 @@ class Leaf {
       text("Weight: " + weight + " kg", 45, 740);
     }
 
-    // Status
+    // Display workout status
     textSize(13);
 
     if (status.equals("")) {
